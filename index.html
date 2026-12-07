@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adın Soyadın</title>
+<style>
+:root{--bg:#faf8f5;--fg:#1d1d1f;--muted:#6b6b70;--card:#fff;--line:#e6e2db;--accent:#d9480f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141414;--fg:#f2f0ec;--muted:#a0a0a6;--card:#1d1d1d;--line:#2e2e2e;--accent:#ff8a5c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141414;--fg:#f2f0ec;--muted:#a0a0a6;--card:#1d1d1d;--line:#2e2e2e;--accent:#ff8a5c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+nav{display:flex;gap:8px;margin-bottom:40px}
+nav a,.chips a{padding:6px 14px;border-radius:99px;font-size:15px;color:var(--muted);text-decoration:none;border:1px solid transparent;white-space:nowrap}
+nav a.on,.chips a.on{color:var(--fg);border-color:var(--line);background:var(--card)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:0 0 24px;padding-bottom:4px}
+.chips a{border-color:var(--line);font-size:14px}
+.chips a.on{background:var(--accent);border-color:var(--accent);color:#fff}
+a{color:var(--accent)}
+h1{font-size:clamp(32px,7vw,50px);line-height:1.1;margin:0 0 12px}
+.lead{font-size:19px;color:var(--muted);margin:0 0 32px}
+h2{font-size:24px;margin:0 0 16px}
+section{margin-bottom:48px}
+.grid{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{margin:0 0 6px;font-size:18px;line-height:1.3}.card p{margin:0 0 8px;color:var(--muted)}
+.src{font-size:13px;color:var(--muted)}
+.badge{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:1px 10px;margin-bottom:8px;color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 12px;font-size:14px}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+.view{display:none}.view.on{display:block}
+.card.hide{display:none}
+details{margin:4px 0 10px}
+summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600}
+details p{margin:10px 0 0;color:var(--fg)}
+details p b{color:var(--fg)}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;font-size:13px;line-height:1.5;margin:10px 0 0;color:var(--fg)}
+.note{font-size:13px;color:var(--muted);margin:6px 0 0}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="#ana" data-v="ana">Ana sayfa</a><a href="#haberler" data-v="haberler">Haberler</a></nav>
+
+<div class="view" id="v-ana">
+<h1>Merhaba, ben Adın Soyadın.</h1>
+<p class="lead">Bilgisayar mühendisliği öğrencisiyim. Öğrenerek ve üreterek ilerliyorum.</p>
+<section>
+<h2>Hakkımda</h2>
+<p>Buraya kendini birkaç cümleyle anlat: nerede okuyorsun, neleri merak ediyorsun, ne öğrenmeye çalışıyorsun.</p>
+<div class="tags"><span class="tag">Python</span><span class="tag">HTML/CSS</span><span class="tag">Öğreniyorum…</span></div>
+</section>
+<section>
+<h2>Projeler</h2>
+<div class="grid">
+<div class="card"><h3>Proje 1</h3><p>Ne yaptığını ve hangi araçları kullandığını bir iki cümleyle yaz.</p></div>
+<div class="card"><h3>Proje 2</h3><p>Küçük bir proje bile olsa buraya eklemeye değer.</p></div>
+</div>
+</section>
+<section>
+<h2>İletişim</h2>
+<p><a href="mailto:ornek@mail.com">ornek@mail.com</a></p>
+</section>
+</div>
+
+<div class="view" id="v-haberler">
+<h1>Teknoloji Haberleri</h1>
+<p class="lead">Konuya göre ayrı ayrı bak. Son iki sekmede yapılmış projelerden örnekler ve kendi yapabileceğin proje fikirleri var. Son güncelleme: 7 Aralık 2026.</p>
+<div class="chips">
+<a href="#haberler" data-c="tumu">Tüm haberler</a>
+<a href="#haberler-yapayzeka" data-c="yapayzeka">Yapay zekâ</a>
+<a href="#haberler-yazilim" data-c="yazilim">Yazılım (hepsi)</a>
+<a href="#haberler-tr" data-c="tr">Türkiye yazılım</a>
+<a href="#haberler-dunya" data-c="dunya">Dünya yazılım</a>
+<a href="#haberler-donanim" data-c="donanim">Donanım (hepsi)</a>
+<a href="#haberler-gpu" data-c="gpu">Ekran kartı</a>
+<a href="#haberler-anakart" data-c="anakart">Anakart</a>
+<a href="#haberler-islemci" data-c="islemci">İşlemci</a>
+<a href="#haberler-ram" data-c="ram">RAM &amp; SSD</a>
+<a href="#haberler-guvenlik" data-c="guvenlik">Güvenlik</a>
+<a href="#haberler-ornek" data-c="ornek">Örnek projeler</a>
+<a href="#haberler-fikir" data-c="fikir">Proje fikirleri</a>
+</div>
+<div class="grid" id="news">
+
+<div class="card" data-c="guvenlik"><span class="badge">Güvenlik</span>
+<h3>Yapay zekâ modelleri internet şifrelemesindeki eski zayıflıkları buldu</h3>
+<p>OpenAI ve Anthropic, henüz yayınlanmamış modellerinin internetin kullandığı bazı şifreleme yöntemlerinin matematiksel temelinde uzun süredir gizli kalmış zayıflıklar bulduğunu doğruladı. NSA, 2 Aralık’ta ulusal güvenlik sistemlerinden kuantum sonrası (post-quantum) şifrelemeye hemen geçmelerini istedi. Zayıflıklar şu an acil bir halk tehdidi değil ve NIST’in yeni standartlarını etkilemiyor.</p>
+<span class="src">7 Aralık · Kaynak: The Next Web, CNBC</span></div>
+
+<div class="card" data-c="donanim gpu"><span class="badge">Ekran kartı · Şirket</span>
+<h3>Nvidia’da soruşturma: yatırımcı raporu ertelendi</h3>
+<p>Nvidia, politika ihlallerini ve Tayvan’daki çip sevkiyatlarını incelediği için yatırımcılara vereceği raporu erteledi. Kongre’deki inceleme sürüyor; CEO Jensen Huang’ın bu hafta ifade vermesi bekleniyor.</p>
+<span class="src">4–7 Aralık · Kaynak: Washington Post, InsideAI</span></div>
+
+<div class="card" data-c="yapayzeka"><span class="badge">Yapay zekâ</span>
+<h3>Google, Gemini 4 Live ve Live Translate’i çıkardı</h3>
+<p>Yeni sesli modellerin yanıt süresi yarım saniyenin altına indi. Modeller Gemini uygulaması, Arama, Translate ve Meet’e geliyor; Google’ın 10 Aralık’ta çıkacak gözlüğünde de çalışacak.</p>
+<span class="src">2 Aralık · Kaynak: Weekly Technology Digest</span></div>
+
+<div class="card" data-c="yapayzeka"><span class="badge">Yapay zekâ</span>
+<h3>Google Labs’ten oyun üreten yapay zekâ aracı: Pillowfort</h3>
+<p>Araç, 2D ve 3D oyunlar üretmeye ve bunları yeniden karıştırıp değiştirmeye yarıyor.</p>
+<span class="src">7 Aralık · Kaynak: InsideAI</span></div>
+
+<div class="card" data-c="yazilim dunya"><span class="badge">Dünya · Yazılım</span>
+<h3>Cursor uygulaması “Grok Build” adını aldı</h3>
+<p>SpaceX’in yapay zekâ birimi, bu yıl satın aldığı kodlama uygulamasını yeniden adlandırdı ve ajan penceresini baştan yazdı. Slack gibi bağlı uygulamalarda 7 Aralık’tan itibaren @Cursor yerine @Build yazılıyor.</p>
+<span class="src">1–7 Aralık · Kaynak: AI and Tech News</span></div>
+
+<div class="card" data-c="guvenlik"><span class="badge">Güvenlik</span>
+<h3>DoorDash: yapay zekâ destekli saldırganlar müşteri verilerine ulaştı</h3>
+<p>Şirket, yapay zekâ yardımı kullanan bilgisayar korsanlarının müşteri verilerine eriştiğini açıkladı.</p>
+<span class="src">7 Aralık · Kaynak: “10 big things in tech”</span></div>
+
+<div class="card" data-c="yapayzeka"><span class="badge">Yapay zekâ</span>
+<h3>YouTube, tamamen yapay zekâyla üretilen müziğe telif ödemesini kesiyor</h3>
+<p>Ücretli abonelerin dinlediği, tamamen yapay zekâyla yapılmış parçalar artık telif geliri üretmeyecek. Sanatçıların sesini taklit eden şarkıları yakalayan yeni bir sistem de geliyor.</p>
+<span class="src">7 Aralık · Kaynak: Gizmodo</span></div>
+
+<div class="card" data-c="guvenlik"><span class="badge">Güvenlik</span>
+<h3>FBI’dan yapay zekâ ajanı saldırıları uyarısı</h3>
+<p>FBI, yapay zekâ ajanlarıyla kritik ağlara yönelik saldırılar konusunda uyarı yayınladı.</p>
+<span class="src">7 Aralık · Kaynak: “10 big things in tech”</span></div>
+
+<div class="card" data-c="guvenlik"><span class="badge">Güvenlik</span>
+<h3>Google Arama’ya yeni gizlilik ayarı</h3>
+<p>Kullanıcılar, arama geçmişini kapatmadan bu verilerin gelecekte üretken yapay zekâ eğitiminde kullanılmasını reddedebilecek. Ayar önümüzdeki aylarda dünya genelinde açılacak.</p>
+<span class="src">1 Aralık · Kaynak: TechCrunch (aktaran AI and Tech News)</span></div>
+
+<div class="card" data-c="yazilim dunya"><span class="badge">Dünya · Yazılım</span>
+<h3>Hint yapay zekâ kodlama girişimi Rocket kapanıyor</h3>
+<p>Girişim, 31 Aralık’ta faaliyetlerini sonlandıracak.</p>
+<span class="src">1 Aralık · Kaynak: AI and Tech News</span></div>
+
+<div class="card" data-c="yazilim dunya"><span class="badge">Dünya · Yazılım</span>
+<h3>Kent Beck: yapay zekâ kodlama araçları gelecekteki seçenekleri hızla tüketiyor</h3>
+<p>QCon San Francisco 2026’da konuşan Beck, yapay zekâ destekli kodlamanın bugünkü hızı için yazılımın ileride değişebilme esnekliğinden ödün verdiğini savundu.</p>
+<span class="src">2 Aralık · Kaynak: TechNewsDaily</span></div>
+
+<div class="card" data-c="yapayzeka"><span class="badge">Yapay zekâ</span>
+<h3>Anthropic, bir sonraki büyük modelinin ön eğitimini erteledi</h3>
+<p>Şirketin güvenlik çalışmalarının yetişebilmesi için ön eğitim en az altı hafta ertelendi.</p>
+<span class="src">1 Aralık · Kaynak: AI and Tech News</span></div>
+
+<div class="card" data-c="donanim islemci gpu"><span class="badge">İşlemci · Ekran kartı</span>
+<h3>Intel, Crescent Island GPU ve yeni Xeon işlemcilerini tanıttı</h3>
+<p>Intel, büyük yapay zekâ modellerine yönelik GPU D-serisini (kod adı Crescent Island) ve yeni nesil Xeon’ları (kod adı Diamond Rapids) duyurdu.</p>
+<span class="src">12 Kasım · Kaynak: Digitimes</span></div>
+
+<div class="card" data-c="donanim islemci"><span class="badge">İşlemci</span>
+<h3>DEEPX, Samsung’un 2 nm sürecinde yapay zekâ çipini tamamladı</h3>
+<p>Güney Koreli DEEPX, yeni nesil DX-M2 işlemcisinin tasarımını Samsung’un ikinci nesil 2 nm sürecinde tamamladı.</p>
+<span class="src">13 Kasım · Kaynak: Digitimes</span></div>
+
+<div class="card" data-c="donanim islemci"><span class="badge">İşlemci</span>
+<h3>Yapay zekânın tasarladığı yeni işlemci mimarisi: Frostbite</h3>
+<p>Architect Labs, yapay zekânın tasarlayıp doğruladığını söylediği deneysel mimarinin, klasik bir çekirdeğe göre watt başına yaklaşık 4,6 kat performans sunduğunu iddia ediyor. Bu rakamlar şirketin kendi iddiası.</p>
+<span class="src">8 Kasım · Kaynak: Notebookcheck</span></div>
+
+<div class="card" data-c="donanim gpu"><span class="badge">Ekran kartı</span>
+<h3>Ekran kartı fiyatları yükselmeye devam ediyor</h3>
+<p>Bellek fiyatlarındaki artış ekran kartlarına da yansıyor. VideoCardz’ın 29 Kasım raporuna göre AMD’nin Radeon RX 9070 GRE kartı 2027’nin ikinci çeyreğine kadar ürün listesinde kalabilir. Aynı haberde AMD’nin, üretim sınırları ve bileşen maliyetlerindeki artış beklentisi yüzünden kart üreticilerinden ek sipariş almayı bıraktığı aktarılıyor.</p>
+<span class="src">4 Aralık · Kaynak: Noobfeed (VideoCardz’ı aktararak)</span></div>
+
+<div class="card" data-c="donanim gpu"><span class="badge">Ekran kartı</span>
+<h3>Nvidia, 2026’da üçüncü kez fiyat artırdı</h3>
+<p>Nvidia bazı kartlarda yüzde 20–30 zam yaptı; Samsung’un DRAM fiyatlarını yüzde 20 artırmasının ardından geldi. Almanya perakende verilerine göre RTX 50 serisi fiyatları yüzde 66, RTX 5090 ise yüzde 132 yükselmiş durumda.</p>
+<span class="src">Kasım · Kaynak: eTeknix</span></div>
+
+<div class="card" data-c="donanim ram"><span class="badge">RAM &amp; SSD</span>
+<h3>RAM fiyatları rekor seviyede: neden bu kadar pahalı?</h3>
+<p>Yapay zekâ yatırımları dünyadaki bellek üretiminin büyük kısmını çekiyor. Almanya’da DDR5 RAM Temmuz 2025’e göre yüzde 419 pahalı. JP Morgan’a göre DRAM fiyatları 2026 sonunda 2024’e göre yüzde 400 artmış olacak. Micron, 2027 üretiminin yüzde 75’inden fazlasının önceden satıldığını ve kıtlığın 2027–2028’de daha da sıkışabileceğini söylüyor.</p>
+<span class="src">Kasım · Kaynak: eTeknix, Engadget</span></div>
+
+<div class="card" data-c="donanim ram"><span class="badge">RAM &amp; SSD</span>
+<h3>SSD fiyatları RAM’den önce düşebilir</h3>
+<p>RAM DRAM belleği, SSD ise NAND belleği kullanıyor ve ikisinin fiyatı her zaman birlikte hareket etmiyor. TrendForce, 2027’de NAND arzında baskının artmasını bekliyor; bu yüzden SSD toptan fiyatlarının RAM’den önce düşebileceği söyleniyor.</p>
+<span class="src">4 Aralık · Kaynak: Noobfeed (TrendForce’u aktararak)</span></div>
+
+<div class="card" data-c="donanim ram"><span class="badge">RAM &amp; SSD · Arka plan</span>
+<h3>Micron, tüketici RAM ve SSD pazarından çekildi</h3>
+<p>Micron, Aralık 2025’te tüketiciye yönelik RAM ve SSD satışını bıraktı ve üretimi yapay zekâ veri merkezlerine kaydırdı. Bu yüzden piyasadaki seçenekler azaldı.</p>
+<span class="src">Aralık 2025 · Kaynak: KitGuru, Tom’s Guide</span></div>
+
+<div class="card" data-c="donanim anakart"><span class="badge">Anakart</span>
+<h3>MSI, Intel Nova Lake için Z990 anakartını gösterdi</h3>
+<p>MSI, ilk Intel Z990 anakartı olan MAG Z990 Tomahawk’ı tanıttı. Nova Lake-S işlemcileri yeni LGA 1954 soketini kullanıyor; yani bu işlemcileri almak isteyenlerin yeni anakart alması şart. Intel de bu işlemcileri CES 2027 için resmen tanıtmaya başladı.</p>
+<span class="src">1 Aralık · Kaynak: TechPowerUp, Notebookcheck</span></div>
+
+<div class="card" data-c="donanim anakart"><span class="badge">Anakart</span>
+<h3>Anakart üreticileri PCB kıtlığıyla karşı karşıya</h3>
+<p>Notebookcheck’e göre Nova Lake işlemcileri çıktığında bunlara uygun anakart bulmak işlemciyi bulmaktan zor olabilir; çünkü anakart üreticileri devre kartı (PCB) kıtlığı yaşıyor. AMD de benzer bir baskı altında olabilir ama Zen 6 işlemcileri mevcut AM5 platformunda kalacak.</p>
+<span class="src">30 Kasım · Kaynak: Notebookcheck</span></div>
+
+<div class="card" data-c="donanim anakart islemci"><span class="badge">Anakart · Soket ömrü</span>
+<h3>AMD AM5’i 2029’a kadar yaşatacak, Intel yine yeni soket getiriyor</h3>
+<p>AMD, AM5 soketini 2029’a kadar destekleyeceğini taahhüt etti; yani Zen 4 veya Zen 5 işlemcisi olanlar anakartı değiştirmeden Zen 6’ya geçebilir. Intel’in LGA 1954 soketinin ise sızıntılara göre Nova Lake’in yanı sıra halefi Razor Lake’i de destekleyeceği iddia ediliyor; bu henüz resmi değil.</p>
+<span class="src">Kaynak: TechSpot</span></div>
+
+<div class="card" data-c="donanim islemci"><span class="badge">İşlemci</span>
+<h3>Intel Nova Lake-S: CES 2027’de geliyor</h3>
+<p>Intel, yeni masaüstü işlemcisi Nova Lake-S’i CES 2027 için resmen duyurmaya başladı. İşlemciler Intel’in 18A-P üretim sürecini kullanıyor ve yeni LGA 1954 soketiyle geliyor.</p>
+<span class="src">1 Aralık · Kaynak: TechPowerUp, TweakTown</span></div>
+
+<div class="card" data-c="donanim islemci"><span class="badge">İşlemci</span>
+<h3>AMD Zen 6 masaüstü işlemcileri büyük ihtimalle 2027’de</h3>
+<p>AMD masaüstü Zen 6 serisinin (kod adı Olympic Ridge) ne zaman çıkacağını açıklamadı ama Tom’s Hardware’e göre 2027 çok muhtemel görünüyor. AMD şimdilik önce sunucu işlemcisi EPYC Venice’e ağırlık veriyor.</p>
+<span class="src">Haziran · Kaynak: Tom’s Hardware</span></div>
+
+<div class="card" data-c="yazilim tr"><span class="badge">Türkiye · Yazılım</span>
+<h3>Türkiye’nin yapay zekâ yol haritası: kamu yatırımından en az yüzde 2</h3>
+<p>Bakan Kacır’a göre kamu yatırımlarından yapay zekâya en az yüzde 2 pay ayrılacak. İki yıl içinde 5 milyon vatandaşa yapay zekâ okuryazarlığı kazandırılacak ve 100 bin yapay zekâ uygulama profesyoneli yetiştirilecek. Süper bilgisayar kapasitesi ve veri merkezi altyapısı da büyütülecek. Kacır, teknoloji girişimlerine yıllık yatırımın 1,1 milyar doları aştığını ve 5.900’den fazla teknoloji uzmanının Türkiye’ye kazandırıldığını da söyledi.</p>
+<span class="src">5 Aralık · Kaynak: İstanbul Ticaret Gazetesi</span></div>
+
+<div class="card" data-c="yazilim tr"><span class="badge">Türkiye · Yazılım</span>
+<h3>Yazılım ihracatında vergi indirimi yüzde 100’e çıktı</h3>
+<p>Yazılım ihracatından elde edilen kazançta indirim oranı, 1 Ocak 2026’dan itibaren başlayan dönemler için yüzde 80’den yüzde 100’e yükseltildi. İndirimden yararlanmak için kazancın tamamının beyanname tarihine kadar Türkiye’ye getirilmesi gerekiyor. Hizmet yurt dışındaki müşteri için yapılıp orada kullanılıyorsa KDV’den de istisna. Uygulamadan önce bir muhasebeciye danışmak iyi olur.</p>
+<span class="src">Kasım · Kaynak: Vergi Merkezi, Ali Ozan Şahin</span></div>
+
+<div class="card" data-c="yazilim tr"><span class="badge">Türkiye · Girişim</span>
+<h3>Türk yapay zekâ girişimi Loops AI 3,5 milyon dolar yatırım aldı</h3>
+<p>E-ticarette müşterilerin ne aradığını doğal dille anlayıp ürün keşfinden satın almaya kadar süreci dönüştüren Loops AI’ın yatırım turuna a16z Speedrun, NTT DOCOMO, Connecticut Innovations, Monday Capital ve Alumni Ventures katıldı. Şirket 2025’te kuruldu.</p>
+<span class="src">18 Ekim · Kaynak: Nefes</span></div>
+
+<div class="card" data-c="yazilim tr"><span class="badge">Türkiye · Girişim</span>
+<h3>Türkiye’de startup yatırımları 2026’nın ikinci çeyreğinde 559 milyon dolar</h3>
+<p>KPMG Türkiye ve 212’nin raporuna göre yapay zekâ, işlem adedinde en çok yatırım yapılan alan oldu. Yapay zekâ girişimleri 7 tohum aşama yatırımla toplam 6,9 milyon dolar topladı. Hacmi ise ağırlıklı olarak yüksek değerli satın almalar ve yabancı sermaye belirledi.</p>
+<span class="src">Eylül · Kaynak: BT Günlüğü (KPMG Türkiye ve 212 raporu)</span></div>
+
+<div class="card" data-c="yazilim tr"><span class="badge">Türkiye · Girişim</span>
+<h3>Promake, 212 liderliğinde 4 milyon dolar yatırım aldı</h3>
+<p>Yapay zekâ destekli iş kurma ve yönetme platformu Promake, Şubat’ta global kullanıma açıldıktan yaklaşık dört ay sonra bu yatırımı aldı. Ürün, işletmenin yanında çalışan bir “dijital ekip arkadaşı” olarak konumlanıyor.</p>
+<span class="src">10 Haziran · Kaynak: Foundern</span></div>
+
+<div class="card" data-c="yazilim dunya"><span class="badge">Dünya · Yazılım</span>
+<h3>Vibe-coding girişimi Anything uygulama platformunu kapatıyor</h3>
+<p>San Francisco merkezli Anything, yapay zekâyla uygulama oluşturma platformunu kapatıyor. Şirket geçen yıl 100 milyon dolar değerleme üzerinden yatırım almıştı. Ağustos’ta duyurduğu ajan platformu Skydive da 4 Ocak’ta kapanacak. Kapanışın nedeni ve şirketin yeni yönü açıklanmadı.</p>
+<span class="src">7 Aralık · Kaynak: Webrazzi</span></div>
+
+<div class="card" data-c="yazilim dunya"><span class="badge">Dünya · Yazılım</span>
+<h3>AWS Project C2: yapay zekâ ile karmaşık yazılım hatalarını buluyor</h3>
+<p>AWS, yapay zekâyı otomatik akıl yürütmeyle birleştirerek karmaşık yazılım hatalarını bulan Project C2’yi tanıttı. AWS, 22 açık kaynak projede 800’den fazla hata bulduğunu açıkladı.</p>
+<span class="src">6 Aralık · Kaynak: DEV Community (Sunday Tech Pulse)</span></div>
+
+<div class="card" data-c="yazilim dunya"><span class="badge">Dünya · Yapay zekâ kodlama</span>
+<h3>Cognition 78 milyar dolar değerlemeye ulaştı</h3>
+<p>Yapay zekâ kodlama şirketi Cognition, 3 milyar doları aşan bir turla 78 milyar dolar değerlemeye çıktı. Aynı gün Copilot Fusion da birden fazla yapay zekâ modelini birlikte kullanarak Artificial Analysis Kodlama Ajanı Endeksi’nde birinci oldu.</p>
+<span class="src">4 Aralık · Kaynak: AI Agents News Brief</span></div>
+
+<div class="card" data-c="yazilim dunya"><span class="badge">Dünya · Araçlar</span>
+<h3>VS Code ve GitHub’dan kodlama ajanı güncellemeleri</h3>
+<p>VS Code 1.148 (25 Kasım), ajan oturumları için Dev Container oluşturma ve uzun işlerde bilgisayarın uyumasını engelleyen bir önizleme modu getirdi. GitHub ise seçim yapmayan kuruluşlarda Copilot kod incelemesi faturasını 30 Aralık 2026’dan itibaren depoyu barındıran kuruluşa yazacak.</p>
+<span class="src">25 Kasım–1 Aralık · Kaynak: AI Agent Store</span></div>
+
+<div class="card" data-c="yazilim dunya"><span class="badge">Dünya · Araştırma</span>
+<h3>Databricks: ajana “tekrar dene” demek sıralamayı değiştiriyor</h3>
+<p>Databricks’in testinde başarısız olan kodlama ajanlarına sadece kaç kontrolün geçtiği söylenip en fazla beş deneme hakkı verildi. Bu, bazı modellerin sıralamasını belirgin biçimde değiştirdi. Tek denemelik skorların ajanların hatadan toparlanmasını göstermediği düşünülüyor.</p>
+<span class="src">6 Aralık · Kaynak: DEV Community (Dev News Digest)</span></div>
+
+<div class="card" data-c="yazilim dunya"><span class="badge">Dünya · Tartışma</span>
+<h3>“Yerel modeller artık yeterince iyi” tartışması</h3>
+<p>Yaygın olarak konuşulan bir yazıda, tek bir 24 GB tüketici ekran kartında çalışan açık modellerin yazarın günlük kodlama işlerinin çoğunu hallettiği savunuluyor. Kanıt yazarın kendi deneyimi ve özel testleri; yazı da yerel çalışmanın daha yavaş olduğunu ve paralel oturumlarda kötü kaldığını kabul ediyor.</p>
+<span class="src">6 Aralık · Kaynak: DEV Community (Dev News Digest)</span></div>
+
+<div class="card" data-c="ornek"><span class="badge">Örnek proje · Python</span>
+<h3>Haftalık GitHub trend bülteni</h3>
+<p>Her hafta GitHub’da yükselen projeleri toplayıp yapay zekâ ile ne işe yaradıklarını açıklayan ve e-postayla gönderen otomatik bir hat. Haberleri kendiliğinden toplayan bir site fikrinin küçük bir benzeri.</p>
+<details><summary>Detaylı oku</summary>
+<p><b>Nasıl çalışıyor:</b> Üç adımdan oluşuyor. Önce GitHub’un trend sayfasından o haftanın yükselen projelerini çeker; her proje için ayrıntıları ve README dosyasını GitHub API ile toplar. Sonra bir yapay zekâ modeli her projenin ne yaptığını ve neden önemli olduğunu sade bir dille özetler. Son olarak sonuç düzenli bir HTML e-postası olarak gönderilir. Bir zamanlayıcı (GitHub Actions) bunu her salı sabahı kendiliğinden çalıştırır.</p>
+<p><b>Akıllı kısmı:</b> Sadece o hafta ortaya çıkan gürültüyü değil, zaten bilinen ve ivme kazanan projeleri öne çıkaracak şekilde filtreliyor.</p>
+<p><b>Kod yapısı:</b> Ana akışı yöneten bir dosya (çek, özetle, gönder) ve veriyi çeken ayrı bir dosya var. Kodu parçalara bölmenin güzel bir örneği.</p>
+<p><b>Ne öğrenirsin:</b> Web’den veri çekme, API kullanma, kodu dosyalara bölme, zamanlanmış otomasyon.</p>
+<p><b>Kendin yapmak için ilk adım (önerim):</b> Önce tek bir sayfadan başlıkları çekip ekrana yazdıran küçük bir Python scripti yaz. Yapay zekâ özeti ve e-postayı sonra eklersin. Örnek taslak:</p>
+<pre>import requests
+from bs4 import BeautifulSoup
+
+url = "https://github.com/trending?since=weekly"
+html = requests.get(url, timeout=10).text
+soup = BeautifulSoup(html, "html.parser")
+
+for repo in soup.select("article.Box-row")[:10]:
+    name = repo.select_one("h2 a").get_text(strip=True).replace(" ", "")
+    desc = repo.select_one("p")
+    print(name)
+    if desc:
+        print("   ", desc.get_text(strip=True))</pre>
+<p class="note">Önce <b>pip install requests beautifulsoup4</b> yazman gerekir. Bu taslağı çalıştırıp denemedim; GitHub sayfa yapısını değiştirirse seçiciler (article.Box-row gibi) güncellenmeli.</p>
+</details>
+<span class="src">Kaynak: GitHub’daki açık kaynak proje</span></div>
+
+<div class="card" data-c="ornek"><span class="badge">Örnek proje · Node.js</span>
+<h3>github-trending: haftanın en çok yükselen 20 deposu</h3>
+<p>Son bir haftada açılan en popüler 20 GitHub deposunu çekip markdown dosyasına kaydeden küçük bir script. Boyutu küçük olduğu için başlangıç seviyesinde okuyup anlamak kolay.</p>
+<details><summary>Detaylı oku</summary>
+<p><b>Nasıl çalışıyor:</b> Tek bir Node.js scripti. Çalıştırınca GitHub’dan son bir haftada açılan en popüler 20 depoyu çeker ve docs klasöründe bir markdown dosyası oluşturur.</p>
+<p><b>Güvenlik dersi:</b> GitHub’dan veri çekmek için kişisel bir erişim anahtarı (token) gerekiyor. Bu anahtar koda yazılmıyor, ayrı bir .env dosyasında tutuluyor. Böylece kodu paylaşsan bile anahtarın sızmıyor. Başlangıçta öğrenilmesi gereken önemli bir alışkanlık.</p>
+<p><b>Ne öğrenirsin:</b> API anahtarını güvenli saklama, dosyaya yazma, GitHub verileri.</p>
+<p><b>Kendin yapmak için ilk adım (önerim):</b> Aynı işi Python ile yapmayı dene. Aynı mantığı farklı dilde yazmak çok iyi bir alıştırma. Örnek taslak:</p>
+<pre>import requests
+from datetime import date, timedelta
+
+bir_hafta_once = (date.today() - timedelta(days=7)).isoformat()
+url = "https://api.github.com/search/repositories"
+parametreler = {"q": f"created:&gt;{bir_hafta_once}", "sort": "stars", "order": "desc", "per_page": 20}
+veri = requests.get(url, params=parametreler, timeout=10).json()
+
+with open("trend.md", "w", encoding="utf-8") as f:
+    for r in veri["items"]:
+        f.write(f"- **{r['full_name']}** ({r['stargazers_count']} yıldız): {r['description']}\n")</pre>
+<p class="note">Bu taslağı da çalıştırıp denemedim. Çalıştırınca klasöründe trend.md dosyası oluşmalı.</p>
+</details>
+<span class="src">Kaynak: GitHub’daki açık kaynak proje</span></div>
+
+<div class="card" data-c="ornek"><span class="badge">Örnek proje · Finans</span>
+<h3>OpenStock: açık kaynak borsa takip platformu</h3>
+<p>Pahalı piyasa platformlarına ücretsiz alternatif olarak yapılmış. Anlık fiyat takibi, kişisel uyarılar ve şirket bilgileri sunuyor.</p>
+<details><summary>Detaylı oku</summary>
+<p><b>Ne sunuyor:</b> Anlık fiyat takibi, kişisel uyarılar ve şirket ayrıntıları. Amaç, pahalı borsa platformlarına herkesin ücretsiz ulaşabileceği açık kaynak bir alternatif olmak.</p>
+<p><b>Genel mantık:</b> Projenin kodunu satır satır incelemedim; bu tür uygulamalar genelde bir fiyat verisi API’sinden veri alır, kullanıcının belirlediği sınırlara göre kontrol eder ve sınır aşılınca uyarı gönderir.</p>
+<p><b>Ne öğrenirsin:</b> API kullanma, kullanıcıya özel ayarları saklama, bildirim mantığı.</p>
+<p><b>Kendin yapmak için ilk adım (önerim):</b> Tek bir hisse ya da döviz için fiyatı çek ve belirlediğin değerin üstüne çıkınca ekrana uyarı yazdır. Örnek taslak:</p>
+<pre>import requests
+
+SINIR = 100.0
+# Fiyat veren ücretsiz bir servis seç ve adresini aşağıya yaz
+fiyat = requests.get("API_ADRESI", timeout=10).json()["fiyat"]
+
+if fiyat &gt; SINIR:
+    print(f"UYARI: fiyat {fiyat} oldu, sınırı geçti!")
+else:
+    print(f"Fiyat {fiyat}, sorun yok.")</pre>
+<p class="note">Bu bir taslak: API_ADRESI ve ["fiyat"] kısmını seçtiğin servisin verdiği bilgiye göre değiştirmen gerekir.</p>
+</details>
+<span class="src">Kaynak: GitHub’daki açık kaynak proje · 2025’te GitHub’da öne çıktı</span></div>
+
+<div class="card" data-c="ornek"><span class="badge">Örnek proje · Yapay zekâ</span>
+<h3>LLM Council: modeller birlikte cevap veriyor</h3>
+<p>Birden fazla dil modelinin zor sorulara birlikte cevap aradığı bir deney. Yapay zekâ ile ne kadar küçük bir fikirle ilginç bir proje çıkabileceğini gösteriyor.</p>
+<details><summary>Detaylı oku</summary>
+<p><b>Fikir:</b> Zor bir soruyu tek bir yapay zekâ modeline sormak yerine birden fazla modelin birlikte cevap vermesi.</p>
+<p><b>Genel mantık:</b> Projenin ayrıntılarını incelemedim; bu fikrin basit hali şöyle: aynı soru birkaç modele gönderilir, gelen cevaplar bir araya getirilip karşılaştırılır ve ortak bir sonuç çıkarılır.</p>
+<p><b>Ne öğrenirsin:</b> Yapay zekâ API’lerini çağırma, birden fazla isteği birleştirme, sonuçları karşılaştırma.</p>
+<p><b>Kendin yapmak için ilk adım (önerim):</b> Aynı soruyu iki farklı modele sor ve cevapları yan yana yazdır. Fark görmen bile ilginç bir başlangıç olur. Örnek taslak:</p>
+<pre>soru = "Python'da liste ile demet (tuple) farkı nedir?"
+modeller = ["model_a", "model_b"]
+
+cevaplar = {}
+for m in modeller:
+    cevaplar[m] = modele_sor(m, soru)
+
+for m, c in cevaplar.items():
+    print(f"--- {m} ---")
+    print(c)</pre>
+<p class="note">modele_sor fonksiyonunu kullandığın yapay zekâ servisinin API’siyle sen yazarsın; bu taslak sadece akışı gösteriyor.</p>
+</details>
+<span class="src">Kaynak: GitHub’daki açık kaynak proje · 2025’te GitHub’da öne çıktı</span></div>
+
+<div class="card" data-c="ornek"><span class="badge">Örnek proje · Yapay zekâ</span>
+<h3>SurfSense: internetsiz çalışabilen NotebookLM alternatifi</h3>
+<p>Gizliliği öne çıkaran, belgeleri araştırıp dönüştüren ve düzenleyen bir yapay zekâ ajanı. Verinin senin bilgisayarında kalması gereken projeler için iyi bir örnek.</p>
+<details><summary>Detaylı oku</summary>
+<p><b>Ne sunuyor:</b> Belgelerini araştıran, dönüştüren ve düzenleyen bir yapay zekâ ajanı. İnternetten tamamen ayrı (air-gapped) ortamda da çalışabilmesi ve gizliliği öne çıkarması en ayırt edici yanı.</p>
+<p><b>Genel mantık:</b> Kodunu incelemedim; bu tür araçlar genelde belgeleri küçük parçalara böler, soruna en uygun parçaları bulur ve cevabı sadece bu parçalara dayanarak üretir.</p>
+<p><b>Ne öğrenirsin:</b> Metin işleme, arama mantığı, gizlilik odaklı tasarım.</p>
+<p><b>Kendin yapmak için ilk adım (önerim):</b> Bir metin dosyasını oku, bir kelime ya da soru gir ve o kelimenin geçtiği paragrafları ekrana yazdır. Örnek taslak:</p>
+<pre>with open("notlar.txt", encoding="utf-8") as f:
+    paragraflar = f.read().split("\n\n")
+
+aranan = input("Ne arıyorsun? ").lower()
+for p in paragraflar:
+    if aranan in p.lower():
+        print(p)
+        print("-----")</pre>
+<p class="note">Aynı klasöre içinde birkaç paragraf yazılı bir notlar.txt dosyası koyman yeterli.</p>
+</details>
+<span class="src">Kaynak: GitHub’daki açık kaynak proje · 2025’te GitHub’da öne çıktı</span></div>
+
+<div class="card" data-c="ornek"><span class="badge">Örnek projeler · Koleksiyon</span>
+<h3>awesome-llm-apps: 100’den fazla yapay zekâ uygulaması</h3>
+<p>Ücretsiz ve açık kaynak, 100’den fazla yapay zekâ ajanı ve RAG uygulaması örneği içeriyor. Başkalarının kodunu okuyarak öğrenmek için iyi bir kaynak.</p>
+<details><summary>Detaylı oku</summary>
+<p><b>Ne içeriyor:</b> Her biri ayrı bir küçük proje olan yüzün üzerinde yapay zekâ ajanı ve RAG (belgeden bilgi çekerek cevap verme) uygulaması örneği.</p>
+<p><b>Nasıl kullanılır:</b> Bir koleksiyondan öğrenmenin en iyi yolu en basit örneği seçmek, çalıştırmak, kodunu okumak ve bir şeyini değiştirip ne olduğunu görmek.</p>
+<p><b>Ne öğrenirsin:</b> Başkalarının kodunu okuma, gerçek projelerin yapısını görme.</p>
+<p><b>Kendin yapmak için ilk adım (önerim):</b> İlk günden en karmaşık örneğe girme; en kısa koda sahip olanla başla.</p>
+</details>
+<span class="src">Kaynak: GitHub’daki açık kaynak proje · 2025’te GitHub’da öne çıktı</span></div>
+
+<div class="card" data-c="fikir"><span class="badge">Fikir · Başlangıç</span>
+<h3>Not ortalaması hesaplayıcı</h3>
+<p>Dersleri, kredileri ve notları girince dönem ve genel ortalamayı hesaplasın. Öğrenirsin: girdi/çıktı, listeler, fonksiyonlar. Kendine de işe yarar.</p>
+<span class="src">Önerilen fikir</span></div>
+
+<div class="card" data-c="fikir"><span class="badge">Fikir · Başlangıç</span>
+<h3>Terminalde yapılacaklar listesi</h3>
+<p>Görev ekle, sil, tamamlandı olarak işaretle ve dosyaya kaydet. Öğrenirsin: döngüler, koşullar, dosya okuma ve yazma.</p>
+<span class="src">Önerilen fikir</span></div>
+
+<div class="card" data-c="fikir"><span class="badge">Fikir · Başlangıç</span>
+<h3>Sayı tahmin oyunu, sonra yılan oyunu</h3>
+<p>Bilgisayar bir sayı tutsun, sen tahmin et. Sonra aynı mantığı pygame ile basit bir yılan oyununa taşı. Öğrenirsin: döngüler, rastgele sayılar, olaylar.</p>
+<span class="src">Önerilen fikir</span></div>
+
+<div class="card" data-c="fikir"><span class="badge">Fikir · Başlangıç–Orta</span>
+<h3>Soru-cevap / kart uygulaması</h3>
+<p>Konu başlıklarına göre soru kartları hazırla, kendini test et, yanlışlarını tekrar göster. Öğrendikçe kendi notlarını ekleyerek büyüt.</p>
+<span class="src">Önerilen fikir</span></div>
+
+<div class="card" data-c="fikir"><span class="badge">Fikir · Başlangıç–Orta</span>
+<h3>Harcama takipçisi</h3>
+<p>Harcamaları bir CSV dosyasına kaydet, kategoriye göre topla ve grafik çiz. Öğrenirsin: dosyalar, sözlükler, matplotlib ile grafik.</p>
+<span class="src">Önerilen fikir</span></div>
+
+<div class="card" data-c="fikir"><span class="badge">Fikir · Orta</span>
+<h3>Haber toplayıcı script</h3>
+<p>Python ile birkaç sitenin RSS adresinden başlıkları çek, konuya göre ayır ve bu sitedeki Haberler sayfasını besle. Öğrenirsin: web istekleri, JSON/XML, otomasyon.</p>
+<span class="src">Önerilen fikir</span></div>
+
+<div class="card" data-c="fikir"><span class="badge">Fikir · Orta</span>
+<h3>Hava durumu paneli</h3>
+<p>Ücretsiz bir hava durumu API’sine şehir adıyla sorgu at, sonucu güzel bir sayfada göster. Öğrenirsin: API kullanımı, JSON, küçük bir arayüz.</p>
+<span class="src">Önerilen fikir</span></div>
+
+</div>
+</div>
+
+<footer>© 2026 Adın Soyadın</footer>
+</main>
+<script>
+(function(){
+  function show(){
+    var h=(location.hash||'').replace('#','');
+    var view=h.indexOf('haberler')===0?'haberler':'ana';
+    var cat=view==='haberler'&&h.length>9?h.slice(9):'tumu';
+    document.getElementById('v-ana').classList.toggle('on',view==='ana');
+    document.getElementById('v-haberler').classList.toggle('on',view==='haberler');
+    document.querySelectorAll('nav a').forEach(function(a){
+      a.classList.toggle('on',a.getAttribute('data-v')===view);
+    });
+    var known=false;
+    document.querySelectorAll('.chips a').forEach(function(a){
+      if(a.getAttribute('data-c')===cat)known=true;
+    });
+    if(!known)cat='tumu';
+    document.querySelectorAll('.chips a').forEach(function(a){
+      a.classList.toggle('on',a.getAttribute('data-c')===cat);
+    });
+    document.querySelectorAll('#news .card').forEach(function(c){
+      var cc=' '+c.getAttribute('data-c')+' ';var isP=(cc.indexOf(' ornek ')>=0||cc.indexOf(' fikir ')>=0);c.classList.toggle('hide',cat==='tumu'?isP:cc.indexOf(' '+cat+' ')<0);
+    });
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('details').forEach(function(d){d.open=true;});
+  window.addEventListener('hashchange',show);
+  show();
+})();
+</script>
+</body>
+</html>
